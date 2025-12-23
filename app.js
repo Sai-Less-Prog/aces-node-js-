@@ -1,37 +1,37 @@
 const express = require("express")  //  or import exprees from 'express'
 const connectDB = require("./database/connection")
 const app = express()
+const bcrypt = require("bcrypt")
+const User = require ("./models/user.model")
+const { login, register, update, fetchUser, me, abt } = require("./controllers/user.controller")
+const jwt = require("jsonwebtoken")
+require('dotenv').config()
+
+app.use(express.json())  //middleware to parse json data
 
 connectDB()
 
 
-app.get("/me", function(req,res){
-    res.json({
-        name: "Sai Less",
-        age: 20,
-        profession: "Developer"
-    })
-})
+app.get("/me",me)
 
-app.get("/abt", function(req,res){
-    res.send("Hello Bro! This is about page")
-})
+app.get("/abt",abt)
 
-app.get("/fetch-users",async function(req,res){
-    //User table ma vako data sent garna paryo
-    const data = await User.find()  // select * from users;
-    res.json({
-        users: data   //data:data xa vane simply data vanera pani lekhn sakincha
-    })
-})
+app.get("/fetch-users",fetchUser)
 
-app.get("/fetch-blogs",async function(req,res){
-    const bData = await Blog.find()
-    res.json({
-        blogs: bData
-    })
-})
+app.post("/register",register)
+
+app.patch("/update-user/:id",update)
+//login
+
+app.post("/login",login)
+
+app.get("/fetch-blog",fetch)
+
+
+
+
 
 app.listen(3000,function(){
     console.log("server started at port 3000")
 })
+                                                                   
